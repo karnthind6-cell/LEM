@@ -10,15 +10,15 @@ import { ArrowUpRight, ArrowRight, Sparkles } from 'lucide-react';
 import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 
 const blogCovers: Record<string, string> = {
-  'modern-organic-search-architecture': '/images/subservices/seo/on-page-seo-after.jpg',
-  'meta-creative-diversity-strategy': '/images/subservices/ppc/campaign-strategy-after.jpg',
-  'editorial-social-brand-equity': '/images/subservices/social/content-planning-after.jpg',
-  'engineering-performance-first-web-experiences': '/images/subservices/web/nextjs-apps-after.jpg',
-  SEO: '/images/subservices/seo/on-page-seo-after.jpg',
-  Ads: '/images/subservices/ppc/campaign-strategy-after.jpg',
-  Social: '/images/subservices/social/content-planning-after.jpg',
-  Web: '/images/subservices/web/nextjs-apps-after.jpg',
-  Email: '/images/subservices/email/targeted-campaigns-after.jpg',
+  'modern-organic-search-architecture': '/images/blog/blog-seo.jpg',
+  'meta-creative-diversity-strategy': '/images/blog/blog-ads.jpg',
+  'editorial-social-brand-equity': '/images/services/home/social.jpg',
+  'engineering-performance-first-web-experiences': '/images/services/home/web.jpg',
+  SEO: '/images/blog/blog-seo.jpg',
+  Ads: '/images/blog/blog-ads.jpg',
+  Social: '/images/services/home/social.jpg',
+  Web: '/images/services/home/web.jpg',
+  Email: '/images/services/home/automation.jpg',
 };
 
 const shortPostData: Record<string, { title: string; excerpt: string }> = {
@@ -79,7 +79,7 @@ export function BlogListingView() {
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-7 relative aspect-[16/10] min-h-[320px] sm:min-h-[420px] overflow-hidden bg-[#0B0B0B]">
               <Image
-                src="/images/pages/P12-blog-featured-16x9.webp"
+                src="/images/blog/featured-real.jpg"
                 alt="Featured Editorial Analysis"
                 fill
                 priority
@@ -158,7 +158,7 @@ export function BlogListingView() {
       <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pt-12">
         <AnimatePresence>
           {filteredPosts.map((post) => {
-            const coverImg = blogCovers[post.slug] || '/images/pages/P13-blog-seo-16x10.webp';
+            const coverImg = blogCovers[post.slug] || '/images/blog/blog-seo.jpg';
             const shortInfo = shortPostData[post.slug] || {
               title: post.title.split(' ').slice(0, 4).join(' '),
               excerpt: post.excerpt.split(' ').slice(0, 16).join(' '),

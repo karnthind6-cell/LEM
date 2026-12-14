@@ -17,7 +17,7 @@ export default function BlogPage() {
   return (
     <main className="overflow-hidden bg-[#0B0B0B] text-white select-none">
       <VideoHero
-        posterSrc="/videos/blog/blog-hero-poster.webp"
+        posterSrc="/images/blog/blog-hero-real.jpg"
         posterAlt="LeadEdge perspective and publications editorial workspace"
         heightClass="min-h-[55svh] sm:min-h-[65svh]"
         overlayClass="bg-[#050505]/75"
