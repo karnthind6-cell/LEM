@@ -321,7 +321,7 @@ export function SubServiceVideoPlayer({
             className="relative aspect-[4/3] rounded-[18px] overflow-hidden bg-[#0B0B0B] cursor-ew-resize touch-none group"
           >
             {/* LAYER 1 (Right / Underneath): AFTER LEADEDGE GROWTH DASHBOARD */}
-            <div className="absolute inset-0 bg-[#090C0A] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none">
+            <div className="absolute inset-0 z-0 bg-[#090C0A] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 opacity-20"
@@ -333,7 +333,7 @@ export function SubServiceVideoPlayer({
               />
 
               {/* Top Header */}
-              <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="relative flex items-center justify-between gap-2">
                 <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-[#9CA3AF]">
                   {spec.channelLabel}
                 </span>
@@ -344,8 +344,8 @@ export function SubServiceVideoPlayer({
               </div>
 
               {/* Center Rising Growth Curve + KPIs */}
-              <div className="relative z-10 my-auto space-y-2.5">
-                <div className="rounded-xl bg-[#111713]/95 border border-[#C8FF32]/25 p-2.5">
+              <div className="relative my-auto space-y-2.5">
+                <div className="rounded-xl bg-[#111713] border border-[#C8FF32]/25 p-2.5">
                   <svg viewBox="0 0 320 90" className="w-full h-16 sm:h-20 overflow-visible" fill="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="afterGrowthGrad" x1="0" y1="0" x2="0" y2="1">
@@ -387,7 +387,7 @@ export function SubServiceVideoPlayer({
               </div>
 
               {/* Bottom Summary Strip */}
-              <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-white/[0.08]">
+              <div className="relative flex items-center justify-between gap-2 pt-2 border-t border-white/[0.08]">
                 <span className="text-[11px] font-display font-bold text-white truncate">
                   {beforeAfter.afterHeadline}
                 </span>
@@ -403,7 +403,7 @@ export function SubServiceVideoPlayer({
 
             {/* LAYER 2 (Left Clipped): BEFORE WORKING WITH US DASHBOARD */}
             <div
-              className={`absolute inset-0 overflow-hidden bg-[#120A0C] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none ${
+              className={`absolute inset-0 z-10 overflow-hidden bg-[#120A0C] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none ${
                 isDragging ? '' : 'transition-[clip-path] duration-700 ease-out'
               }`}
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
@@ -419,7 +419,7 @@ export function SubServiceVideoPlayer({
               />
 
               {/* Top Header */}
-              <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="relative flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#241014] border border-rose-500/50 text-rose-300 font-grotesk font-extrabold text-[10px] uppercase tracking-[0.14em] shadow-lg">
                   <TrendingDown className="w-3 h-3" />
                   <span>Before Us</span>
@@ -430,8 +430,8 @@ export function SubServiceVideoPlayer({
               </div>
 
               {/* Center Declining / Flat Curve + KPIs */}
-              <div className="relative z-10 my-auto space-y-2.5">
-                <div className="rounded-xl bg-[#1A0E11]/95 border border-rose-500/25 p-2.5">
+              <div className="relative my-auto space-y-2.5">
+                <div className="rounded-xl bg-[#1A0E11] border border-rose-500/25 p-2.5">
                   <svg viewBox="0 0 320 90" className="w-full h-16 sm:h-20 overflow-visible" fill="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="beforeDropGrad" x1="0" y1="0" x2="0" y2="1">
@@ -473,7 +473,7 @@ export function SubServiceVideoPlayer({
               </div>
 
               {/* Bottom Summary Strip */}
-              <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-rose-500/15">
+              <div className="relative flex items-center justify-between gap-2 pt-2 border-t border-rose-500/15">
                 <span className="text-[11px] font-display font-bold text-rose-100 truncate">
                   {beforeAfter.beforeHeadline}
                 </span>
