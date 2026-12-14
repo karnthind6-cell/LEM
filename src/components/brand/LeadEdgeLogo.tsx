@@ -18,9 +18,8 @@ const MONOGRAM_SIZES = {
 
 /**
  * Geometric LE Monogram SVG matching the exact brand identity:
- * - Upper-left bold geometric uppercase L
- * - Lower-right bold geometric uppercase E with 45-degree beveled shoulder
- * - Razor-sharp electric-lime diagonal blade separating both letters
+ * - Sharp slanted white L on the bottom-left
+ * - Sharp white top E bar + electric-lime E core and accent triangles
  */
 export function LeadEdgeMonogram({
   size = 36,
@@ -32,7 +31,7 @@ export function LeadEdgeMonogram({
   className?: string;
 }) {
   const letterFill = colorMode === 'black' ? '#050505' : '#FFFFFF';
-  const bladeFill =
+  const accentFill =
     colorMode === 'black'
       ? '#050505'
       : colorMode === 'white'
@@ -49,23 +48,20 @@ export function LeadEdgeMonogram({
       className={className}
       aria-hidden="true"
     >
-      {/* Bold Geometric Upper-Left L */}
-      <path
-        d="M20 14H40V40H58L42 56H20V14Z"
-        fill={letterFill}
-      />
+      {/* Top-left accent triangle */}
+      <path d="M29 24H51L41 46L29 24Z" fill={accentFill} />
 
-      {/* Sharp Diagonal Electric-Lime Blade */}
-      <path
-        d="M14 94L50 51L96 12L57 58L14 94Z"
-        fill={bladeFill}
-      />
+      {/* Slanted geometric white L */}
+      <path d="M27 30L38 52L30 80H60L68 96H10L27 30Z" fill={letterFill} />
 
-      {/* Bold Geometric Lower-Right E with Parallel Diagonal Bevel */}
-      <path
-        d="M72 44H102V59H75V68H97V82H75V91H102V106H57V59L72 44Z"
-        fill={letterFill}
-      />
+      {/* Top horizontal white bar of E */}
+      <path d="M57 24H108L92 39H51L57 24Z" fill={letterFill} />
+
+      {/* Electric-lime E stem and middle bar */}
+      <path d="M49 45H97L82 60H59L53 75H36L49 45Z" fill={accentFill} />
+
+      {/* Bottom-right accent triangle */}
+      <path d="M64 79H88L74 96L64 79Z" fill={accentFill} />
     </svg>
   );
 }

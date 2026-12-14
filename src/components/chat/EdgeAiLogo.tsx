@@ -84,12 +84,14 @@ export function EdgeAiLogo({
         className={isLoading ? 'animate-pulse [animation-delay:360ms]' : undefined}
       />
 
-      {/* Geometric Upper-Left L */}
-      <path d="M35 30H47V46H58L48 56H35V30Z" fill="#FFFFFF" />
-      {/* Sharp Diagonal Electric-Lime Blade */}
-      <path d="M31 79L53 53L81 29L57 57L31 79Z" fill="#C8FF32" />
-      {/* Geometric Lower-Right E */}
-      <path d="M67 48H86V57H69V62H83V70H69V75H86V84H58V57L67 48Z" fill="#FFFFFF" />
+      {/* Sharp Geometric LE Monogram */}
+      <g transform="translate(27, 25) scale(0.56)">
+        <path d="M29 24H51L41 46L29 24Z" fill="#C8FF32" />
+        <path d="M27 30L38 52L30 80H60L68 96H10L27 30Z" fill="#FFFFFF" />
+        <path d="M57 24H108L92 39H51L57 24Z" fill="#FFFFFF" />
+        <path d="M49 45H97L82 60H59L53 75H36L49 45Z" fill="#C8FF32" />
+        <path d="M64 79H88L74 96L64 79Z" fill="#C8FF32" />
+      </g>
     </svg>
   );
 

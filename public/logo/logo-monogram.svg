@@ -1,5 +1,7 @@
 <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M20 14H40V40H58L42 56H20V14Z" fill="#FFFFFF"/>
-  <path d="M14 94L50 51L96 12L57 58L14 94Z" fill="#C8FF32"/>
-  <path d="M72 44H102V59H75V68H97V82H75V91H102V106H57V59L72 44Z" fill="#FFFFFF"/>
+  <path d="M29 24H51L41 46L29 24Z" fill="#C8FF32"/>
+  <path d="M27 30L38 52L30 80H60L68 96H10L27 30Z" fill="#FFFFFF"/>
+  <path d="M57 24H108L92 39H51L57 24Z" fill="#FFFFFF"/>
+  <path d="M49 45H97L82 60H59L53 75H36L49 45Z" fill="#C8FF32"/>
+  <path d="M64 79H88L74 96L64 79Z" fill="#C8FF32"/>
 </svg>
