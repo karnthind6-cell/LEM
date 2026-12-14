@@ -32,41 +32,61 @@ interface SubServiceVideoPlayerProps {
   beforeAfter?: BeforeAfterComparison;
 }
 
+interface TableRowSpec {
+  name: string;
+  beforeVal: string;
+  afterVal: string;
+}
+
 interface DashboardSpec {
-  channelLabel: string;
-  beforeKpis: { label: string; value: string }[];
-  afterKpis: { label: string; value: string }[];
+  appUrl: string;
+  chartTitle: string;
+  beforeKpis: { label: string; value: string; delta: string }[];
+  afterKpis: { label: string; value: string; delta: string }[];
+  rows: TableRowSpec[];
 }
 
 function getDashboardSpec(title: string): DashboardSpec {
   const t = title.toLowerCase();
   if (t.includes('seo') || t.includes('search') || t.includes('local') || t.includes('link')) {
     return {
-      channelLabel: 'ORGANIC SEARCH & RANKINGS',
+      appUrl: 'search.google.com/search-console',
+      chartTitle: 'Organic Clicks (Last 30 Days)',
       beforeKpis: [
-        { label: 'Avg Rank', value: '#18+' },
-        { label: 'Organic Visits', value: '140/mo' },
-        { label: 'Map Calls', value: '6/mo' },
+        { label: 'Organic Clicks', value: '142', delta: '-12%' },
+        { label: 'Avg. Position', value: '18.4', delta: 'Page 2' },
+        { label: 'Map Calls', value: '6', delta: 'Low' },
       ],
       afterKpis: [
-        { label: 'Avg Rank', value: 'Top 3' },
-        { label: 'Organic Visits', value: '4,280/mo' },
-        { label: 'Map Calls', value: '68+/mo' },
+        { label: 'Organic Clicks', value: '4,280', delta: '+318%' },
+        { label: 'Avg. Position', value: '2.1', delta: 'Top 3' },
+        { label: 'Map Calls', value: '68', delta: '+410%' },
+      ],
+      rows: [
+        { name: 'Primary Service Keyword', beforeVal: '#19', afterVal: '#1' },
+        { name: 'Google Business Profile', beforeVal: '6 calls', afterVal: '68 calls' },
+        { name: 'Core Landing Pages', beforeVal: '142 clicks', afterVal: '2,840 clicks' },
       ],
     };
   }
   if (t.includes('ad') || t.includes('ppc') || t.includes('pixel') || t.includes('budget') || t.includes('creative')) {
     return {
-      channelLabel: 'PAID ADS & ROAS DASHBOARD',
+      appUrl: 'ads.google.com / meta-ads-manager',
+      chartTitle: 'Conversions & ROAS (Last 30 Days)',
       beforeKpis: [
-        { label: 'Ad CTR', value: '0.5%' },
-        { label: 'Blended ROAS', value: '1.2x' },
-        { label: 'Cost / Lead', value: '$54' },
+        { label: 'Link CTR', value: '0.52%', delta: '-28%' },
+        { label: 'Cost / Lead', value: '$54.20', delta: '+41%' },
+        { label: 'Blended ROAS', value: '1.2x', delta: 'Flat' },
       ],
       afterKpis: [
-        { label: 'Ad CTR', value: '3.4%' },
-        { label: 'Blended ROAS', value: '3.8x' },
-        { label: 'Cost / Lead', value: '$24' },
+        { label: 'Link CTR', value: '3.42%', delta: '+240%' },
+        { label: 'Cost / Lead', value: '$23.80', delta: '-56%' },
+        { label: 'Blended ROAS', value: '3.8x', delta: '+216%' },
+      ],
+      rows: [
+        { name: 'Search — High Intent', beforeVal: '$58 CPA', afterVal: '$22 CPA' },
+        { name: 'Meta — Video Creative', beforeVal: '0.5% CTR', afterVal: '3.6% CTR' },
+        { name: 'Retargeting Funnel', beforeVal: '1.1x ROAS', afterVal: '4.2x ROAS' },
       ],
     };
   }
@@ -81,45 +101,63 @@ function getDashboardSpec(title: string): DashboardSpec {
     t.includes('content')
   ) {
     return {
-      channelLabel: 'SOCIAL REACH & ENGAGEMENT',
+      appUrl: 'business.instagram.com/insights',
+      chartTitle: 'Accounts Reached (Last 30 Days)',
       beforeKpis: [
-        { label: 'Monthly Reach', value: '1.4K' },
-        { label: 'Avg Reply', value: '48 hrs' },
-        { label: 'Profile Clicks', value: '32/mo' },
+        { label: 'Accounts Reached', value: '1,420', delta: '-19%' },
+        { label: 'Profile Visits', value: '64', delta: 'Low' },
+        { label: 'DM Inquiries', value: '3', delta: '48h avg' },
       ],
       afterKpis: [
-        { label: 'Monthly Reach', value: '46.8K' },
-        { label: 'Avg Reply', value: '< 15 min' },
-        { label: 'Profile Clicks', value: '640+/mo' },
+        { label: 'Accounts Reached', value: '46,800', delta: '+340%' },
+        { label: 'Profile Visits', value: '1,940', delta: '+290%' },
+        { label: 'DM Inquiries', value: '52', delta: '< 15m' },
+      ],
+      rows: [
+        { name: 'Short-Form Reels', beforeVal: '380 views', afterVal: '18.4K views' },
+        { name: 'Educational Carousels', beforeVal: '11 saves', afterVal: '340 saves' },
+        { name: 'Inbox & DM Leads', beforeVal: '3 leads', afterVal: '52 leads' },
       ],
     };
   }
   if (t.includes('email') || t.includes('flow') || t.includes('template') || t.includes('list')) {
     return {
-      channelLabel: 'EMAIL & RETENTION METRICS',
+      appUrl: 'app.klaviyo.com/analytics',
+      chartTitle: 'Attributed Email Revenue (30 Days)',
       beforeKpis: [
-        { label: 'Open Rate', value: '9.2%' },
-        { label: 'Click Rate', value: '0.4%' },
-        { label: 'Flow Revenue', value: '0%' },
+        { label: 'Open Rate', value: '9.2%', delta: 'Spam risk' },
+        { label: 'Click Rate', value: '0.4%', delta: '-45%' },
+        { label: 'Flow Revenue', value: '0%', delta: 'No flows' },
       ],
       afterKpis: [
-        { label: 'Open Rate', value: '44.6%' },
-        { label: 'Click Rate', value: '4.8%' },
-        { label: 'Flow Revenue', value: '32%' },
+        { label: 'Open Rate', value: '44.6%', delta: '+384%' },
+        { label: 'Click Rate', value: '4.8%', delta: '+420%' },
+        { label: 'Flow Revenue', value: '32%', delta: 'Autopilot' },
+      ],
+      rows: [
+        { name: 'Welcome & Nurture Flow', beforeVal: '10% open', afterVal: '49% open' },
+        { name: 'Abandoned Cart Recovery', beforeVal: '0% saved', afterVal: '24% saved' },
+        { name: 'Weekly Campaigns', beforeVal: '0.4% CTR', afterVal: '4.8% CTR' },
       ],
     };
   }
   return {
-    channelLabel: 'WEBSITE SPEED & CONVERSIONS',
+    appUrl: 'pagespeed.web.dev / analytics',
+    chartTitle: 'Core Web Vitals & Conversions',
     beforeKpis: [
-      { label: 'Mobile Load', value: '4.4s' },
-      { label: 'Speed Score', value: '52/100' },
-      { label: 'Lead Conv.', value: '1.1%' },
+      { label: 'Mobile Load', value: '4.4s', delta: 'Slow' },
+      { label: 'Performance', value: '52/100', delta: 'Poor' },
+      { label: 'Booking Conv.', value: '1.1%', delta: 'High drop' },
     ],
     afterKpis: [
-      { label: 'Mobile Load', value: '0.4s' },
-      { label: 'Speed Score', value: '99/100' },
-      { label: 'Lead Conv.', value: '4.6%' },
+      { label: 'Mobile Load', value: '0.4s', delta: 'Fast' },
+      { label: 'Performance', value: '99/100', delta: 'Optimal' },
+      { label: 'Booking Conv.', value: '4.6%', delta: '+318%' },
+    ],
+    rows: [
+      { name: 'Mobile Speed (LCP)', beforeVal: '4.4 sec', afterVal: '0.4 sec' },
+      { name: 'Lead / Quote Form', beforeVal: '1.1% conv', afterVal: '4.6% conv' },
+      { name: 'Bounce Rate', beforeVal: '68%', afterVal: '27%' },
     ],
   };
 }
@@ -320,168 +358,159 @@ export function SubServiceVideoPlayer({
             }}
             className="relative aspect-[4/3] rounded-[18px] overflow-hidden bg-[#0B0B0B] cursor-ew-resize touch-none group"
           >
-            {/* LAYER 1 (Right / Underneath): AFTER LEADEDGE GROWTH DASHBOARD */}
-            <div className="absolute inset-0 z-0 bg-[#090C0A] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(200,255,50,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(200,255,50,0.08) 1px, transparent 1px)',
-                  backgroundSize: '28px 28px',
-                }}
-              />
-
-              {/* Top Header */}
-              <div className="relative flex items-center justify-between gap-2">
-                <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-[#9CA3AF]">
-                  {spec.channelLabel}
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C8FF32] text-[#050505] font-grotesk font-extrabold text-[10px] uppercase tracking-[0.14em] shadow-lg">
-                  <TrendingUp className="w-3 h-3" />
+            {/* LAYER 1 (Right / Underneath): REAL AFTER LEADEDGE ANALYTICS SCREEN */}
+            <div className="absolute inset-0 z-0 bg-[#FFFFFF] text-[#0F172A] flex flex-col justify-between pointer-events-none">
+              {/* Browser Window Bar */}
+              <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#F1F5F9] border-b border-[#E2E8F0]">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" />
+                  <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" />
+                  <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" />
+                  <span className="ml-1.5 text-[9.5px] font-mono text-[#475569] truncate">
+                    {spec.appUrl}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#15803D] text-white font-sans font-semibold text-[9.5px] shrink-0">
+                  <TrendingUp className="w-2.5 h-2.5" />
                   <span>After LeadEdge</span>
                 </span>
               </div>
 
-              {/* Center Rising Growth Curve + KPIs */}
-              <div className="relative my-auto space-y-2.5">
-                <div className="rounded-xl bg-[#111713] border border-[#C8FF32]/25 p-2.5">
-                  <svg viewBox="0 0 320 90" className="w-full h-16 sm:h-20 overflow-visible" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="afterGrowthGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#C8FF32" stopOpacity="0.34" />
-                        <stop offset="100%" stopColor="#C8FF32" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M4 76 C 48 72, 86 64, 128 52 C 172 40, 224 22, 314 8 L 314 88 L 4 88 Z"
-                      fill="url(#afterGrowthGrad)"
-                    />
-                    <path
-                      d="M4 76 C 48 72, 86 64, 128 52 C 172 40, 224 22, 314 8"
-                      stroke="#C8FF32"
-                      strokeWidth="2.8"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="128" cy="52" r="3.5" fill="#C8FF32" />
-                    <circle cx="224" cy="24" r="3.5" fill="#C8FF32" />
-                    <circle cx="314" cy="8" r="4.5" fill="#C8FF32" />
-                  </svg>
-                </div>
-
+              {/* Screen Body */}
+              <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
+                {/* 3 KPI Tiles */}
                 <div className="grid grid-cols-3 gap-2">
                   {spec.afterKpis.map((kpi) => (
                     <div
                       key={kpi.label}
-                      className="rounded-lg bg-[#111713] border border-[#C8FF32]/20 px-2.5 py-2"
+                      className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5"
                     >
-                      <span className="block text-[9px] font-mono text-[#9CA3AF] truncate">
+                      <span className="block text-[8.5px] font-sans text-[#64748B] truncate">
                         {kpi.label}
                       </span>
-                      <span className="block font-display font-bold text-sm sm:text-base text-[#C8FF32] leading-tight mt-0.5">
-                        {kpi.value}
-                      </span>
+                      <div className="flex items-baseline justify-between gap-1 mt-0.5">
+                        <span className="font-display font-bold text-xs sm:text-sm text-[#0F172A]">
+                          {kpi.value}
+                        </span>
+                        <span className="text-[8px] font-mono font-semibold text-[#15803D]">
+                          {kpi.delta}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
-              </div>
 
-              {/* Bottom Summary Strip */}
-              <div className="relative flex items-center justify-between gap-2 pt-2 border-t border-white/[0.08]">
-                <span className="text-[11px] font-display font-bold text-white truncate">
-                  {beforeAfter.afterHeadline}
-                </span>
-                <div className="flex items-center gap-1 text-[9.5px] font-mono font-semibold text-[#C8FF32] shrink-0">
-                  {beforeAfter.afterPoints.slice(0, 2).map((pt, idx) => (
-                    <span key={idx} className="px-1.5 py-0.5 rounded bg-[#C8FF32]/15 whitespace-nowrap">
-                      {pt}
-                    </span>
+                {/* Realistic Bar + Line Chart */}
+                <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-2">
+                  <div className="flex items-center justify-between text-[8.5px] font-sans text-[#64748B] mb-1">
+                    <span className="font-semibold text-[#334155]">{spec.chartTitle}</span>
+                    <span>Wk 1 – Wk 4</span>
+                  </div>
+                  <div className="flex items-end gap-1.5 h-11 sm:h-12 pt-1 border-b border-[#E2E8F0]">
+                    {[28, 36, 44, 52, 63, 74, 86, 98].map((h, i) => (
+                      <div
+                        key={i}
+                        className="flex-1 rounded-t-sm bg-[#16A34A]/85"
+                        style={{ height: `${h}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Data Table */}
+                <div className="rounded-lg border border-[#E2E8F0] overflow-hidden text-[9px] font-sans">
+                  {spec.rows.map((row, idx) => (
+                    <div
+                      key={row.name}
+                      className={`flex items-center justify-between px-2.5 py-1 ${
+                        idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFC]'
+                      }`}
+                    >
+                      <span className="text-[#334155] font-medium truncate pr-2">{row.name}</span>
+                      <span className="font-mono font-semibold text-[#15803D] shrink-0">
+                        {row.afterVal}
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* LAYER 2 (Left Clipped): BEFORE WORKING WITH US DASHBOARD */}
+            {/* LAYER 2 (Left Clipped): REAL BEFORE ANALYTICS SCREEN */}
             <div
-              className={`absolute inset-0 z-10 overflow-hidden bg-[#120A0C] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none ${
+              className={`absolute inset-0 z-10 overflow-hidden bg-[#F8F7F7] text-[#334155] flex flex-col justify-between pointer-events-none ${
                 isDragging ? '' : 'transition-[clip-path] duration-700 ease-out'
               }`}
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
             >
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(251,113,133,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(251,113,133,0.08) 1px, transparent 1px)',
-                  backgroundSize: '28px 28px',
-                }}
-              />
-
-              {/* Top Header */}
-              <div className="relative flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#241014] border border-rose-500/50 text-rose-300 font-grotesk font-extrabold text-[10px] uppercase tracking-[0.14em] shadow-lg">
-                  <TrendingDown className="w-3 h-3" />
-                  <span>Before Us</span>
-                </span>
-                <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-rose-200/60">
-                  {spec.channelLabel}
-                </span>
+              {/* Browser Window Bar */}
+              <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#EFECEC] border-b border-[#E2DADA]">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#BE123C] text-white font-sans font-semibold text-[9.5px] shrink-0">
+                    <TrendingDown className="w-2.5 h-2.5" />
+                    <span>Before Us</span>
+                  </span>
+                  <span className="text-[9.5px] font-mono text-[#64748B] truncate">
+                    {spec.appUrl}
+                  </span>
+                </div>
               </div>
 
-              {/* Center Declining / Flat Curve + KPIs */}
-              <div className="relative my-auto space-y-2.5">
-                <div className="rounded-xl bg-[#1A0E11] border border-rose-500/25 p-2.5">
-                  <svg viewBox="0 0 320 90" className="w-full h-16 sm:h-20 overflow-visible" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="beforeDropGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FB7185" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#FB7185" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M4 32 C 58 36, 110 46, 168 58 C 224 68, 270 72, 314 78 L 314 88 L 4 88 Z"
-                      fill="url(#beforeDropGrad)"
-                    />
-                    <path
-                      d="M4 32 C 58 36, 110 46, 168 58 C 224 68, 270 72, 314 78"
-                      stroke="#FB7185"
-                      strokeWidth="2.4"
-                      strokeDasharray="5 4"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="168" cy="58" r="3" fill="#FB7185" />
-                    <circle cx="314" cy="78" r="4" fill="#FB7185" />
-                  </svg>
-                </div>
-
+              {/* Screen Body */}
+              <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
+                {/* 3 KPI Tiles */}
                 <div className="grid grid-cols-3 gap-2">
                   {spec.beforeKpis.map((kpi) => (
                     <div
                       key={kpi.label}
-                      className="rounded-lg bg-[#1A0E11] border border-rose-500/20 px-2.5 py-2"
+                      className="rounded-lg bg-white border border-[#E5DFDF] px-2 py-1.5"
                     >
-                      <span className="block text-[9px] font-mono text-rose-200/70 truncate">
+                      <span className="block text-[8.5px] font-sans text-[#64748B] truncate">
                         {kpi.label}
                       </span>
-                      <span className="block font-display font-bold text-sm sm:text-base text-rose-300 leading-tight mt-0.5">
-                        {kpi.value}
-                      </span>
+                      <div className="flex items-baseline justify-between gap-1 mt-0.5">
+                        <span className="font-display font-bold text-xs sm:text-sm text-[#1E293B]">
+                          {kpi.value}
+                        </span>
+                        <span className="text-[8px] font-mono font-semibold text-[#BE123C]">
+                          {kpi.delta}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
-              </div>
 
-              {/* Bottom Summary Strip */}
-              <div className="relative flex items-center justify-between gap-2 pt-2 border-t border-rose-500/15">
-                <span className="text-[11px] font-display font-bold text-rose-100 truncate">
-                  {beforeAfter.beforeHeadline}
-                </span>
-                <div className="flex items-center gap-1 text-[9.5px] font-mono font-semibold text-rose-300 shrink-0">
-                  {beforeAfter.beforePoints.slice(0, 2).map((pt, idx) => (
-                    <span key={idx} className="px-1.5 py-0.5 rounded bg-rose-500/15 whitespace-nowrap">
-                      {pt}
-                    </span>
+                {/* Flat/Declining Bar Chart */}
+                <div className="rounded-lg bg-white border border-[#E5DFDF] px-2.5 py-2">
+                  <div className="flex items-center justify-between text-[8.5px] font-sans text-[#64748B] mb-1">
+                    <span className="font-semibold text-[#475569]">{spec.chartTitle}</span>
+                    <span>Baseline</span>
+                  </div>
+                  <div className="flex items-end gap-1.5 h-11 sm:h-12 pt-1 border-b border-[#E2E8F0]">
+                    {[30, 26, 24, 20, 22, 18, 15, 14].map((h, i) => (
+                      <div
+                        key={i}
+                        className="flex-1 rounded-t-sm bg-[#CBD5E1]"
+                        style={{ height: `${h}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Data Table */}
+                <div className="rounded-lg border border-[#E5DFDF] overflow-hidden text-[9px] font-sans">
+                  {spec.rows.map((row, idx) => (
+                    <div
+                      key={row.name}
+                      className={`flex items-center justify-between px-2.5 py-1 ${
+                        idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF8F8]'
+                      }`}
+                    >
+                      <span className="text-[#475569] font-medium truncate pr-2">{row.name}</span>
+                      <span className="font-mono font-semibold text-[#BE123C] shrink-0">
+                        {row.beforeVal}
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>
