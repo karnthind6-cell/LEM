@@ -32,6 +32,98 @@ interface SubServiceVideoPlayerProps {
   beforeAfter?: BeforeAfterComparison;
 }
 
+interface DashboardSpec {
+  channelLabel: string;
+  beforeKpis: { label: string; value: string }[];
+  afterKpis: { label: string; value: string }[];
+}
+
+function getDashboardSpec(title: string): DashboardSpec {
+  const t = title.toLowerCase();
+  if (t.includes('seo') || t.includes('search') || t.includes('local') || t.includes('link')) {
+    return {
+      channelLabel: 'ORGANIC SEARCH & RANKINGS',
+      beforeKpis: [
+        { label: 'Avg Rank', value: '#18+' },
+        { label: 'Organic Visits', value: '140/mo' },
+        { label: 'Map Calls', value: '6/mo' },
+      ],
+      afterKpis: [
+        { label: 'Avg Rank', value: 'Top 3' },
+        { label: 'Organic Visits', value: '4,280/mo' },
+        { label: 'Map Calls', value: '68+/mo' },
+      ],
+    };
+  }
+  if (t.includes('ad') || t.includes('ppc') || t.includes('pixel') || t.includes('budget') || t.includes('creative')) {
+    return {
+      channelLabel: 'PAID ADS & ROAS DASHBOARD',
+      beforeKpis: [
+        { label: 'Ad CTR', value: '0.5%' },
+        { label: 'Blended ROAS', value: '1.2x' },
+        { label: 'Cost / Lead', value: '$54' },
+      ],
+      afterKpis: [
+        { label: 'Ad CTR', value: '3.4%' },
+        { label: 'Blended ROAS', value: '3.8x' },
+        { label: 'Cost / Lead', value: '$24' },
+      ],
+    };
+  }
+  if (
+    t.includes('social') ||
+    t.includes('instagram') ||
+    t.includes('facebook') ||
+    t.includes('linkedin') ||
+    t.includes('youtube') ||
+    t.includes('pinterest') ||
+    t.includes('community') ||
+    t.includes('content')
+  ) {
+    return {
+      channelLabel: 'SOCIAL REACH & ENGAGEMENT',
+      beforeKpis: [
+        { label: 'Monthly Reach', value: '1.4K' },
+        { label: 'Avg Reply', value: '48 hrs' },
+        { label: 'Profile Clicks', value: '32/mo' },
+      ],
+      afterKpis: [
+        { label: 'Monthly Reach', value: '46.8K' },
+        { label: 'Avg Reply', value: '< 15 min' },
+        { label: 'Profile Clicks', value: '640+/mo' },
+      ],
+    };
+  }
+  if (t.includes('email') || t.includes('flow') || t.includes('template') || t.includes('list')) {
+    return {
+      channelLabel: 'EMAIL & RETENTION METRICS',
+      beforeKpis: [
+        { label: 'Open Rate', value: '9.2%' },
+        { label: 'Click Rate', value: '0.4%' },
+        { label: 'Flow Revenue', value: '0%' },
+      ],
+      afterKpis: [
+        { label: 'Open Rate', value: '44.6%' },
+        { label: 'Click Rate', value: '4.8%' },
+        { label: 'Flow Revenue', value: '32%' },
+      ],
+    };
+  }
+  return {
+    channelLabel: 'WEBSITE SPEED & CONVERSIONS',
+    beforeKpis: [
+      { label: 'Mobile Load', value: '4.4s' },
+      { label: 'Speed Score', value: '52/100' },
+      { label: 'Lead Conv.', value: '1.1%' },
+    ],
+    afterKpis: [
+      { label: 'Mobile Load', value: '0.4s' },
+      { label: 'Speed Score', value: '99/100' },
+      { label: 'Lead Conv.', value: '4.6%' },
+    ],
+  };
+}
+
 export function SubServiceVideoPlayer({
   mp4,
   webm,
@@ -40,6 +132,7 @@ export function SubServiceVideoPlayer({
   tagline,
   beforeAfter,
 }: SubServiceVideoPlayerProps) {
+  const spec = getDashboardSpec(title);
   const videoRef = useRef<HTMLVideoElement>(null);
   const compareContainerRef = useRef<HTMLDivElement>(null);
 
@@ -227,103 +320,169 @@ export function SubServiceVideoPlayer({
             }}
             className="relative aspect-[4/3] rounded-[18px] overflow-hidden bg-[#0B0B0B] cursor-ew-resize touch-none group"
           >
-            {/* LAYER 1 (Right / Underneath): AFTER LEADEDGE */}
-            <div className="absolute inset-0">
-              <Image
-                src={afterImg}
-                alt={`${title} after partnering with LeadEdge`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover object-center pointer-events-none brightness-[1.03] contrast-[1.04]"
+            {/* LAYER 1 (Right / Underneath): AFTER LEADEDGE GROWTH DASHBOARD */}
+            <div className="absolute inset-0 bg-[#090C0A] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, rgba(200,255,50,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(200,255,50,0.08) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-black/15 to-black/25 pointer-events-none" />
 
-              {/* Top-Right Pill */}
-              <div className="absolute top-3 right-3 z-10 pointer-events-none">
+              {/* Top Header */}
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-[#9CA3AF]">
+                  {spec.channelLabel}
+                </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C8FF32] text-[#050505] font-grotesk font-extrabold text-[10px] uppercase tracking-[0.14em] shadow-lg">
                   <TrendingUp className="w-3 h-3" />
                   <span>After LeadEdge</span>
                 </span>
               </div>
 
-              {/* Bottom-Right Growth HUD */}
-              <div className="absolute bottom-2.5 right-2.5 z-10 max-w-[44%] pointer-events-none text-right">
-                <div className="rounded-xl bg-[#0A0A0B]/90 backdrop-blur-md border border-[#C8FF32]/45 px-2.5 py-2 shadow-xl">
-                  <div className="flex items-center justify-end gap-1.5 mb-1">
-                    <svg className="w-7 h-3.5 shrink-0 hidden sm:block" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M2 14 C 10 13, 16 10, 22 7 C 28 4, 33 2, 38 1"
-                        stroke="#C8FF32"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                      />
-                      <circle cx="38" cy="1.5" r="2.2" fill="#C8FF32" />
-                    </svg>
-                    <div className="text-[11px] font-display font-bold text-white leading-tight truncate">
-                      {beforeAfter.afterHeadline}
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-end gap-1 text-[9.5px] font-mono font-semibold text-[#C8FF32]">
-                    {beforeAfter.afterPoints.slice(0, 2).map((pt, idx) => (
-                      <span key={idx} className="px-1.5 py-0.5 rounded bg-[#C8FF32]/15 whitespace-nowrap">
-                        {pt}
+              {/* Center Rising Growth Curve + KPIs */}
+              <div className="relative z-10 my-auto space-y-2.5">
+                <div className="rounded-xl bg-[#111713]/95 border border-[#C8FF32]/25 p-2.5">
+                  <svg viewBox="0 0 320 90" className="w-full h-16 sm:h-20 overflow-visible" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="afterGrowthGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#C8FF32" stopOpacity="0.34" />
+                        <stop offset="100%" stopColor="#C8FF32" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M4 76 C 48 72, 86 64, 128 52 C 172 40, 224 22, 314 8 L 314 88 L 4 88 Z"
+                      fill="url(#afterGrowthGrad)"
+                    />
+                    <path
+                      d="M4 76 C 48 72, 86 64, 128 52 C 172 40, 224 22, 314 8"
+                      stroke="#C8FF32"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="128" cy="52" r="3.5" fill="#C8FF32" />
+                    <circle cx="224" cy="24" r="3.5" fill="#C8FF32" />
+                    <circle cx="314" cy="8" r="4.5" fill="#C8FF32" />
+                  </svg>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {spec.afterKpis.map((kpi) => (
+                    <div
+                      key={kpi.label}
+                      className="rounded-lg bg-[#111713] border border-[#C8FF32]/20 px-2.5 py-2"
+                    >
+                      <span className="block text-[9px] font-mono text-[#9CA3AF] truncate">
+                        {kpi.label}
                       </span>
-                    ))}
-                  </div>
+                      <span className="block font-display font-bold text-sm sm:text-base text-[#C8FF32] leading-tight mt-0.5">
+                        {kpi.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Summary Strip */}
+              <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-white/[0.08]">
+                <span className="text-[11px] font-display font-bold text-white truncate">
+                  {beforeAfter.afterHeadline}
+                </span>
+                <div className="flex items-center gap-1 text-[9.5px] font-mono font-semibold text-[#C8FF32] shrink-0">
+                  {beforeAfter.afterPoints.slice(0, 2).map((pt, idx) => (
+                    <span key={idx} className="px-1.5 py-0.5 rounded bg-[#C8FF32]/15 whitespace-nowrap">
+                      {pt}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* LAYER 2 (Left Clipped): BEFORE WORKING WITH US */}
+            {/* LAYER 2 (Left Clipped): BEFORE WORKING WITH US DASHBOARD */}
             <div
-              className={`absolute inset-0 overflow-hidden ${
+              className={`absolute inset-0 overflow-hidden bg-[#120A0C] p-3.5 sm:p-4 flex flex-col justify-between pointer-events-none ${
                 isDragging ? '' : 'transition-[clip-path] duration-700 ease-out'
               }`}
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
             >
-              <Image
-                src={beforeImg}
-                alt={`${title} challenges before partnering with LeadEdge`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-cover object-center pointer-events-none grayscale-[35%] contrast-[0.95] brightness-[0.8]"
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, rgba(251,113,133,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(251,113,133,0.08) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#160809]/92 via-[#240b0e]/30 to-black/35 pointer-events-none" />
 
-              {/* Top-Left Pill */}
-              <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1C0D10]/90 border border-rose-500/50 text-rose-300 font-grotesk font-extrabold text-[10px] uppercase tracking-[0.14em] shadow-lg">
+              {/* Top Header */}
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#241014] border border-rose-500/50 text-rose-300 font-grotesk font-extrabold text-[10px] uppercase tracking-[0.14em] shadow-lg">
                   <TrendingDown className="w-3 h-3" />
                   <span>Before Us</span>
                 </span>
+                <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-rose-200/60">
+                  {spec.channelLabel}
+                </span>
               </div>
 
-              {/* Bottom-Left Pain HUD */}
-              <div className="absolute bottom-2.5 left-2.5 z-10 max-w-[44%] pointer-events-none text-left">
-                <div className="rounded-xl bg-[#160A0C]/92 backdrop-blur-md border border-rose-500/40 px-2.5 py-2 shadow-xl">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <div className="text-[11px] font-display font-bold text-rose-100 leading-tight truncate">
-                      {beforeAfter.beforeHeadline}
-                    </div>
-                    <svg className="w-7 h-3.5 shrink-0 hidden sm:block" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M2 3 C 10 4, 16 7, 22 9 C 28 11, 33 13, 38 14"
-                        stroke="#FB7185"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                      />
-                      <circle cx="38" cy="14" r="2.2" fill="#FB7185" />
-                    </svg>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1 text-[9.5px] font-mono font-semibold text-rose-300">
-                    {beforeAfter.beforePoints.slice(0, 2).map((pt, idx) => (
-                      <span key={idx} className="px-1.5 py-0.5 rounded bg-rose-500/15 whitespace-nowrap">
-                        {pt}
+              {/* Center Declining / Flat Curve + KPIs */}
+              <div className="relative z-10 my-auto space-y-2.5">
+                <div className="rounded-xl bg-[#1A0E11]/95 border border-rose-500/25 p-2.5">
+                  <svg viewBox="0 0 320 90" className="w-full h-16 sm:h-20 overflow-visible" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="beforeDropGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#FB7185" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="#FB7185" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M4 32 C 58 36, 110 46, 168 58 C 224 68, 270 72, 314 78 L 314 88 L 4 88 Z"
+                      fill="url(#beforeDropGrad)"
+                    />
+                    <path
+                      d="M4 32 C 58 36, 110 46, 168 58 C 224 68, 270 72, 314 78"
+                      stroke="#FB7185"
+                      strokeWidth="2.4"
+                      strokeDasharray="5 4"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="168" cy="58" r="3" fill="#FB7185" />
+                    <circle cx="314" cy="78" r="4" fill="#FB7185" />
+                  </svg>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {spec.beforeKpis.map((kpi) => (
+                    <div
+                      key={kpi.label}
+                      className="rounded-lg bg-[#1A0E11] border border-rose-500/20 px-2.5 py-2"
+                    >
+                      <span className="block text-[9px] font-mono text-rose-200/70 truncate">
+                        {kpi.label}
                       </span>
-                    ))}
-                  </div>
+                      <span className="block font-display font-bold text-sm sm:text-base text-rose-300 leading-tight mt-0.5">
+                        {kpi.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Summary Strip */}
+              <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-rose-500/15">
+                <span className="text-[11px] font-display font-bold text-rose-100 truncate">
+                  {beforeAfter.beforeHeadline}
+                </span>
+                <div className="flex items-center gap-1 text-[9.5px] font-mono font-semibold text-rose-300 shrink-0">
+                  {beforeAfter.beforePoints.slice(0, 2).map((pt, idx) => (
+                    <span key={idx} className="px-1.5 py-0.5 rounded bg-rose-500/15 whitespace-nowrap">
+                      {pt}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

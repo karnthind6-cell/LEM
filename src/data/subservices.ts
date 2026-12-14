@@ -569,7 +569,7 @@ export const SUBSERVICES: SubService[] = [
     title: 'Scroll-Stopping Ad Creative & Copy',
     tagline: 'Creative That Earns Attention in the First 3 Seconds and Drives Action',
     badge: 'WHAT IS AD CREATIVE?',
-    heroHeadline: 'Eye-Catching Ad Videos & Text That Make People Stop and Click.',
+    heroHeadline: 'Clear Ad Videos and Copy Built for Real Clicks.',
     heroSubheadline:
       'People scroll past boring ads in half a second. We create clear headlines, short videos, and clean images that grab attention right away and explain why your offer is worth clicking.',
     heroVideo: {
@@ -1113,7 +1113,7 @@ export const SUBSERVICES: SubService[] = [
     title: 'Instagram Marketing',
     tagline: 'High-Retention Reels, Save-Worthy Carousels, and Instagram SEO for Non-Follower Reach',
     badge: 'WHAT IS INSTAGRAM MARKETING?',
-    heroHeadline: 'Turn Instagram Into a Repeatable Discovery Channel for New Buyers.',
+    heroHeadline: 'Grow Your Instagram With Reels, Carousels, and Search.',
     heroSubheadline:
       'We combine 3-second Reels hooks, educational carousels, keyword-searchable bios, and daily Story sequences so your account reaches non-followers and converts profile visits into DMs.',
     heroVideo: {
@@ -1166,7 +1166,7 @@ export const SUBSERVICES: SubService[] = [
     title: 'LinkedIn Marketing',
     tagline: 'Executive Thought Leadership, Document Carousels, and B2B Authority Building',
     badge: 'WHAT IS LINKEDIN MARKETING?',
-    heroHeadline: 'Build B2B Credibility With Decision-Makers Before the First Sales Call.',
+    heroHeadline: 'LinkedIn Content Built for B2B Trust and Inquiries.',
     heroSubheadline:
       'We ghostwrite founder posts, design high-dwell PDF document carousels, optimize Company Pages, and engage in target buyer threads so your brand earns trust across LinkedIn.',
     heroVideo: {
@@ -1219,7 +1219,7 @@ export const SUBSERVICES: SubService[] = [
     title: 'YouTube',
     tagline: 'Search-Driven Long-Form Videos, High-CTR Thumbnails, and Shorts Discovery Funnels',
     badge: 'WHAT IS YOUTUBE GROWTH?',
-    heroHeadline: 'Turn YouTube Into an Evergreen Library That Ranks and Converts 24/7.',
+    heroHeadline: 'YouTube Videos Built to Rank in Search and Bring Leads.',
     heroSubheadline:
       'We research buyer search topics, script retention-paced videos, design click-worthy thumbnails, and repurpose Shorts so every upload compounds views and qualified traffic.',
     heroVideo: {

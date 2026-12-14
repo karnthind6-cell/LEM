@@ -44,7 +44,7 @@ export const confirmedServices: ServiceItem[] = [
     number: "01",
     title: "Search Engine Optimization (SEO)",
     shortTitle: "SEO",
-    heroHeadline: "TURN SEARCH VISIBILITY INTO PREDICTABLE BUSINESS GROWTH.",
+    heroHeadline: "Search Engine Optimization Built for Real Rankings.",
     tagline: "Be directly in front of customers actively searching for what you offer",
     shortDescription:
       "Search Engine Optimization (SEO) services are a strategic blend of technical engineering, high-intent content creation, and digital authority building designed to put your business directly in front of customers actively searching for what you offer.",
@@ -132,7 +132,7 @@ export const confirmedServices: ServiceItem[] = [
     number: "02",
     title: "Meta Ads & Paid Social Advertising",
     shortTitle: "Meta Ads",
-    heroHeadline: "TURN FACEBOOK & INSTAGRAM ADS INTO A PREDICTABLE PIPELINE OF BUYERS.",
+    heroHeadline: "Targeted Google & Meta Ads Built for Real Leads.",
     tagline: "Planned, launched, tested, and scaled around real business outcomes",
     shortDescription:
       "Running paid social ads shouldn’t feel like guessing with your budget or watching clicks go nowhere. We plan, launch, test, and scale high-performing Facebook and Instagram campaigns designed around real business outcomes—qualified leads, booked calls, and profitable sales.",
@@ -215,7 +215,7 @@ export const confirmedServices: ServiceItem[] = [
     number: "03",
     title: "Social Media Management Services",
     shortTitle: "Social Media",
-    heroHeadline: "KEEP YOUR BRAND ACTIVE, VISIBLE, AND CONNECTED—WITHOUT LIVING ON SOCIAL MEDIA.",
+    heroHeadline: "Consistent Social Media Management for Your Brand.",
     tagline: "Tailored posts, community engagement, and clear monthly tracking",
     shortDescription:
       "Keep your brand active, visible, and connected—without living on social media. Clean profile polish, native content planning, responsive community care, and plain-English performance insights.",
@@ -298,7 +298,7 @@ export const confirmedServices: ServiceItem[] = [
     number: "04",
     title: "Email Marketing Services",
     shortTitle: "Email Marketing",
-    heroHeadline: "TURN YOUR EMAIL LIST INTO A STEADY, HIGH-ROI REVENUE CHANNEL.",
+    heroHeadline: "Email Marketing & Automation That Brings Customers Back.",
     tagline: "Own your customer asset with targeted sends, smart automation, and inbox deliverability",
     shortDescription:
       "Social algorithms change overnight and paid ads stop working the moment spend slows down—but your email list is an asset your business actually owns. Our Email Marketing Services help you stay top-of-mind, nurture leads smoothly, and turn subscribers into repeat customers without overwhelming their inbox.",
@@ -381,7 +381,7 @@ export const confirmedServices: ServiceItem[] = [
     number: "05",
     title: "Web Development & Architecture",
     shortTitle: "Web Dev",
-    heroHeadline: "DIGITAL EXPERIENCES ENGINEERED FOR SPEED, ELEGANCE AND CONVERSION.",
+    heroHeadline: "Clean, Fast Websites Built to Convert Visitors.",
     tagline: "High-speed sites engineered to turn clicks into booked clients",
     shortDescription:
       "Build high-converting, lightning-fast websites with Lead Edge Marketers. Our SEO-first web development creates sub-second speed sites engineered to capture search traffic and scale revenue.",
