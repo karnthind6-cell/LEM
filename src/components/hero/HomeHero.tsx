@@ -78,11 +78,11 @@ export function HomeHero() {
               {/* Back Card (Top-Right, Tilted Clockwise) */}
               <div className="group absolute -top-2 sm:-top-3 right-0 sm:right-2 w-[54%] aspect-[4/3] rounded-[20px] rotate-[6deg] hover:rotate-[3deg] hover:scale-[1.03] transition-all duration-300 ease-editorial border border-white/15 bg-[#171717] shadow-[0_20px_60px_rgba(0,0,0,0.55)] overflow-hidden z-0">
                 <Image
-                  src="/images/hero/hero-editorial-back.jpg"
-                  alt="LeadEdge Creative Vision Direction"
+                  src="/images/hero/hero-work-back.jpg"
+                  alt="LeadEdge Creative Studio Interior"
                   fill
                   sizes="(max-width: 768px) 50vw, 280px"
-                  className="object-cover object-[center_72%] grayscale-[18%] contrast-105 transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-center grayscale-[12%] contrast-105 transition-transform duration-500 group-hover:scale-105"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-white/[0.04] pointer-events-none" />
@@ -91,14 +91,14 @@ export function HomeHero() {
               {/* Front Card (Main, Tilted Counter-Clockwise) */}
               <div className="group relative z-10 w-[80%] sm:w-[78%] aspect-[4/3] -ml-6 sm:-ml-8 mt-14 sm:mt-18 rounded-[22px] -rotate-[4deg] hover:-rotate-[2deg] hover:scale-[1.02] transition-all duration-300 ease-editorial border border-white/20 hover:border-[#C8FF32]/50 bg-[#171717] shadow-[0_24px_70px_rgba(0,0,0,0.75)] overflow-hidden">
                 <Image
-                  src="/images/hero/hero-editorial-main.jpg"
-                  alt="LeadEdge Creative Direction Portrait"
+                  src="/images/hero/hero-work-main.jpg"
+                  alt="LeadEdge Web Engineering and Digital Marketing Workspace"
                   fill
                   sizes="(max-width: 768px) 80vw, 400px"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/35 via-transparent to-white/[0.04] pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/30 via-transparent to-white/[0.04] pointer-events-none" />
               </div>
             </div>
           </div>
