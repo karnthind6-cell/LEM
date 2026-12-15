@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Instagram,
   Linkedin,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { LeadEdgeLogo } from '@/components/brand/LeadEdgeLogo';
 import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
+import { ServicesTrialFooterForm } from '@/components/services/ServicesTrialFooterForm';
 import { siteConfig } from '@/data/site';
 
 function XIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -38,6 +40,9 @@ const COMPANY_LINKS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname() || '';
+  const isServicesPage = pathname.startsWith('/services');
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -126,6 +131,10 @@ export function Footer() {
         <WhiteDotPattern />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-5">
+          {isServicesPage ? (
+            <ServicesTrialFooterForm pathname={pathname} />
+          ) : (
+            <>
           {/* Top CTA Strip */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 mb-12 border-b border-black/10">
             <div>
@@ -288,6 +297,8 @@ export function Footer() {
               </div>
             </div>
           </div>
+            </>
+          )}
 
           {/* Bottom Copyright & Legal */}
           <div className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
