@@ -74,7 +74,7 @@ export function ServicesTrialFooterForm({ pathname }: { pathname: string }) {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
+      if (!res.ok || (!data.ok && !data.success)) {
         setErrorMsg(data.message || 'Unable to submit right now. Please try again.');
         setStatus('error');
         return;
